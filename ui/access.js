@@ -1,0 +1,141 @@
+const {
+  ContainerBuilder,
+  TextDisplayBuilder,
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  RoleSelectMenuBuilder,
+  UserSelectMenuBuilder,
+} = require("discord.js");
+const { crumbLine } = require("./breadcrumb");
+const { addCollapsible } = require("../utils/collapsible");
+const { ACCESS_SYSTEMS, SYSTEMS } = require("../utils/access");
+
+// Tela "Acesso" (/menu > menu de três pontos): quem pode configurar cada sistema do /menu.
+// Lista paginada (6 sistemas por página, no estilo das categorias do /menu): cada sistema é um item de seta que expande
+// e mostra o resumo e o botão "Configurar acesso". O botão abre a tela do sistema com os selects de cargos e pessoas.
+// ids: acc_page:<página> · acc_open:<sistema>:<página> · acc_<campo>:<sistema>:<página> (selects)
+const PAGE_SIZE = 6;
+
+const EMOJI = {
+  home: { name: "home", id: "1584702565201739899" },
+  prev: { name: "return1", id: "1585448038199988317" },
+  next: { name: "next", id: "1585394387024617646" },
+  open: { name: "settings", id: "1584707394238156831" },
+};
+
+const text = (content) => new TextDisplayBuilder().setContent(String(content).slice(0, 3000));
+const inRow = (...components) => new ActionRowBuilder().addComponents(...components);
+
+const pageCount = () => Math.max(1, Math.ceil(ACCESS_SYSTEMS.length / PAGE_SIZE));
+const clampPage = (page) => Math.min(Math.max(Number(page) || 0, 0), pageCount() - 1);
+const pageOf = (key) => Math.floor(Math.max(0, ACCESS_SYSTEMS.findIndex((s) => s.key === key)) / PAGE_SIZE);
+
+function roleSelect(customId, placeholder, guild, selected) {
+  const select = new RoleSelectMenuBuilder().setCustomId(customId).setPlaceholder(placeholder).setMinValues(0).setMaxValues(25);
+  const defaults = selected.filter((id) => guild.roles.cache.has(id)).slice(0, 25);
+  if (defaults.length) select.setDefaultRoles(...defaults);
+  return inRow(select);
+}
+
+function userSelect(customId, placeholder, selected) {
+  const select = new UserSelectMenuBuilder().setCustomId(customId).setPlaceholder(placeholder).setMinValues(0).setMaxValues(25);
+  if (selected.length) select.setDefaultUsers(...selected.slice(0, 25));
+  return inRow(select);
+}
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function countText(roles, users) {
+  const parts = [];
+  if (roles.length) parts.push(plural(roles.length, "cargo", "cargos"));
+  if (users.length) parts.push(plural(users.length, "pessoa", "pessoas"));
+  return parts.length ? parts.join(" e ") : "ninguém";
+}
+
+// ---------- lista de sistemas (paginada) ----------
+function buildAccessPanel(guild, cfg, page = 0) {
+  const current = clampPage(page);
+  const pages = pageCount();
+  const slice = ACCESS_SYSTEMS.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
+
+  const header = new ContainerBuilder()
+    .addTextDisplayComponents(text(`### Acesso aos sistemas\n${crumbLine(["Acesso"])}`))
+    .addTextDisplayComponents(text("-# Escolha quem pode configurar cada sistema."));
+
+  const list = new ContainerBuilder();
+  addCollapsible(
+    list,
+    slice.map((system) => {
+      const rules = cfg.systems[system.key];
+      return {
+        label: system.label,
+        description: system.description,
+        components: [
+          text(`**Liberados:** ${countText(rules.allowRoles, rules.allowUsers)}`),
+          inRow(
+            new ButtonBuilder()
+              .setCustomId(`acc_open:${system.key}:${current}`)
+              .setLabel("Configurar acesso")
+              .setEmoji({ ...EMOJI.open })
+              .setStyle(ButtonStyle.Secondary)
+          ),
+        ],
+      };
+    })
+  );
+
+  // Mesma fileira das categorias do /menu: Home, anterior, página (desativado), próxima
+  const nav = inRow(
+    new ButtonBuilder().setCustomId("back_main").setEmoji({ ...EMOJI.home }).setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder()
+      .setCustomId(`acc_page:${current - 1}`)
+      .setEmoji({ ...EMOJI.prev })
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(current <= 0),
+    new ButtonBuilder().setCustomId("acc_idx").setLabel(`${current + 1}/${pages}`).setStyle(ButtonStyle.Secondary).setDisabled(true),
+    new ButtonBuilder()
+      .setCustomId(`acc_page:${current + 1}`)
+      .setEmoji({ ...EMOJI.next })
+      .setLabel("Próximo")
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(current >= pages - 1)
+  );
+
+  return [header, list, nav];
+}
+
+// ---------- tela de um sistema ----------
+// Curta: resumo e as duas setas (Cargos e Pessoas), cada uma com o seu select.
+// opened = "allowRoles" | "allowUsers": a seta que continua aberta depois de escolher.
+function buildAccessSystemPanel(guild, key, rules, page = pageOf(key), opened = null) {
+  const label = SYSTEMS[key]?.label ?? key;
+  const suffix = `:${key}:${clampPage(page)}`;
+  const roles = rules.allowRoles.filter((id) => guild.roles.cache.has(id));
+  const users = rules.allowUsers;
+  const summary =
+    roles.length || users.length ? `Liberados: ${countText(roles, users)}.` : "Nenhum cargo ou pessoa liberado ainda.";
+
+  const panel = new ContainerBuilder().addTextDisplayComponents(text(`### ${label}\n-# ${summary}`));
+  addCollapsible(panel, [
+    {
+      label: "Cargos",
+      description: `${roles.length}/25`,
+      expanded: opened === "allowRoles",
+      components: [roleSelect(`acc_allowroles${suffix}`, "Adicionar até 25 cargos", guild, roles)],
+    },
+    {
+      label: "Pessoas",
+      description: `${users.length}/25`,
+      expanded: opened === "allowUsers",
+      components: [userSelect(`acc_allowusers${suffix}`, "Adicionar até 25 pessoas", users)],
+    },
+  ]);
+
+  const back = inRow(
+    new ButtonBuilder().setCustomId(`acc_page:${clampPage(page)}`).setLabel("Voltar").setStyle(ButtonStyle.Secondary)
+  );
+  return [panel, back];
+}
+
+module.exports = { buildAccessPanel, buildAccessSystemPanel, PAGE_SIZE };
