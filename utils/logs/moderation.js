@@ -5,6 +5,8 @@ const { code, userChip, executorChip, roleMentions, stamp, humanDuration, field,
 const { consumeRoleChange, getCommandExit, isMassUnban } = require("./suppress");
 const { aboveBot, isBotRole } = require("./botRole");
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 module.exports = [
   // Banimento
   {
@@ -96,7 +98,7 @@ module.exports = [
       const added = newMember.roles.cache.filter(
         (r) => !aboveBot(guild, r) && !isBotRole(r) && !oldMember.roles.cache.has(r.id) && !consumeRoleChange(guild.id, user.id, r.id, "add")
       );
-      const removed = oldMember.roles.cache.filter(
+      let removed = oldMember.roles.cache.filter(
         (r) => !aboveBot(guild, r) && !isBotRole(r) && !newMember.roles.cache.has(r.id) && !consumeRoleChange(guild.id, user.id, r.id, "rem")
       );
       if (!added.size && !removed.size) return;
@@ -104,22 +106,38 @@ module.exports = [
       const cfg = await activeCategory(guild, "cargos");
       if (!cfg) return;
 
-      const entry = await findAudit(guild, AuditLogEvent.MemberRoleUpdate, user.id);
-      if (entry?.executor?.bot && cfg.ignoreBots) return;
+      // Cargo excluído sai de todo mundo que o tinha: espera o Discord confirmar a exclusão e ignora essas remoções
+      // (a exclusão já tem o log "Cargo excluído")
+      if (removed.size) {
+        await sleep(2500);
+        removed = removed.filter((r) => guild.roles.cache.has(r.id));
+        if (!added.size && !removed.size) return;
+      }
 
-      // Todos os cargos da mesma alteração vão num log só
-      const title = added.size && removed.size ? "Cargos alterados" : added.size ? "Cargo adicionado" : "Cargo removido";
+      // Cargos gerenciados (booster, assinaturas, cargos vinculados) são dados pelo próprio Discord
+      for (const automatic of [false, true]) {
+        const plus = added.filter((r) => r.managed === automatic);
+        const minus = removed.filter((r) => r.managed === automatic);
+        if (!plus.size && !minus.size) continue;
 
-      await deliver(guild, cfg, {
-        title,
-        thumbnail: user.displayAvatarURL(),
-        items: [
-          group("Membro", [userChip(user)]),
-          added.size && field("Cargos adicionados", roleMentions(added.values())),
-          removed.size && field("Cargos removidos", roleMentions(removed.values())),
-          field("Por", executorChip(entry)),
-        ],
-      });
+        // O Discord não registra essas mudanças na auditoria, então nem procura
+        const entry = automatic ? null : await findAudit(guild, AuditLogEvent.MemberRoleUpdate, user.id);
+        if (entry?.executor?.bot && cfg.ignoreBots) continue;
+
+        // Todos os cargos da mesma alteração vão num log só
+        const title = plus.size && minus.size ? "Cargos alterados" : plus.size ? "Cargo adicionado" : "Cargo removido";
+
+        await deliver(guild, cfg, {
+          title,
+          thumbnail: user.displayAvatarURL(),
+          items: [
+            group("Membro", [userChip(user)]),
+            plus.size && field("Cargos adicionados", roleMentions(plus.values())),
+            minus.size && field("Cargos removidos", roleMentions(minus.values())),
+            field("Por", automatic ? code("Discord (automático)") : executorChip(entry)),
+          ],
+        });
+      }
     },
   },
 ];
