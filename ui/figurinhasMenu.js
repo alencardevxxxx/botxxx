@@ -41,7 +41,7 @@ function home(guild, total) {
 }
 
 const lines = (s) => [
-  ...s.added.slice(-5).map((a) => `- **${a.name}** · ${a.adjusted ? "redimensionada" : "original"}`),
+  ...s.added.slice(-5).map((a) => `- **${a.name}** · ${a.adjusted ? "comprimida" : "original"}`),
   ...s.failed.slice(-3).map((f) => `- Falhou · ${f}`),
 ].join("\n");
 

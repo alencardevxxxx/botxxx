@@ -16,6 +16,7 @@
     "dejavu-fonts-ttf": "^2.37.3",
     "discord.js": "^14.28.1",
     "dotenv": "^16.4.5",
-    "mongoose": "^9.13.4"
+    "mongoose": "^9.13.4",
+    "sharp": "^0.35.5"
   }
 }
