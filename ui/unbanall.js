@@ -27,8 +27,8 @@ const clip = (value, max) => String(value ?? "").slice(0, max);
 const unix = (ms = Date.now()) => Math.floor(ms / 1000);
 
 // Mesmos emojis dos botões de voltar e avançar do /menu
-const EMOJI_PREV = { name: "left", id: "1588044668623397074" };
-const EMOJI_NEXT = { name: "right", id: "1588044670473339043" };
+const EMOJI_PREV = { name: "return1", id: "1588044710897917971" };
+const EMOJI_NEXT = { name: "next", id: "1588049407310303454" };
 
 function btn(id, label, style = ButtonStyle.Secondary, disabled = false) {
   return new ButtonBuilder().setCustomId(id).setLabel(label).setStyle(style).setDisabled(disabled);

@@ -25,7 +25,7 @@ const EMOJI = {
   pencil: "<:pencil:1584703251796861101>",
   pencil3: "<:pencil:1584703251796861101>",
   send: "<:send:1588044653268049970>",
-  back: "<:left:1588044668623397074>",
+  back: "<:return1:1588044710897917971>",
   home: "<:home:1588044646355828756>",
   hashtag: "<:hashtag:1588044673866272838>",
   clock: "<:clock:1588044654916407407>",
@@ -40,7 +40,7 @@ const EMOJI = {
   interaction: "<:interaction:1588044648012714196>",
   pencil2: "<:pencil:1584703251796861101>",
   trash: "<:trash:1588044689444053012>",
-  right: "<:right:1588044670473339043>",
+  right: "<:next:1588049407310303454>",
 };
 
 const text = (content) => new TextDisplayBuilder().setContent(String(content).slice(0, 3800));

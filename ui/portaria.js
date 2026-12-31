@@ -37,7 +37,7 @@ const EMOJI = {
   on: { name: "on", id: "1584704369755033760" },
   off: { name: "off", id: "1584704367964192848" },
   more: { name: "more", id: "1588044677540745366" },
-  right: { name: "right", id: "1588044670473339043" },
+  right: { name: "next", id: "1588049407310303454" },
   back: { name: "return", id: "1588044710897917971" },
   search: { name: "search", id: "1588044656745386096" },
   reload: { name: "reload", id: "1588044664785604739" },

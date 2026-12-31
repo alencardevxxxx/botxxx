@@ -16,9 +16,9 @@ const PAGE_SIZE = 6;
 
 const EMOJI = {
   home: { name: "home", id: "1588044646355828756" },
-  categories: { name: "left", id: "1588044668623397074" },
-  prev: { name: "left", id: "1588044668623397074" },
-  next: { name: "right", id: "1588044670473339043" },
+  categories: { name: "return1", id: "1588044710897917971" },
+  prev: { name: "return1", id: "1588044710897917971" },
+  next: { name: "next", id: "1588049407310303454" },
   open: { name: "info", id: "1588044695282393108" },
 };
 

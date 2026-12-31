@@ -13,8 +13,8 @@ const MAX_CONTAINERS = 4;
 const MAX_COMPONENTS = 40;
 const MAX_TEXT = 3900;
 const KEEP = 500;
-const PREV_EMOJI = { id: "1588044668623397074", name: "left" };
-const NEXT_EMOJI = { id: "1588044670473339043", name: "right" };
+const PREV_EMOJI = { id: "1588044710897917971", name: "return1" };
+const NEXT_EMOJI = { id: "1588049407310303454", name: "next" };
 
 const screens = new Map(); // token -> componentes originais
 const lastPage = new Map(); // id da mensagem -> { title, page }

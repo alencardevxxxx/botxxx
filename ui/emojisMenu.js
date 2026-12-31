@@ -10,8 +10,8 @@ const E = {
   import: { name: "send", id: "1588044653268049970" },
   add: { name: "more", id: "1588044677540745366" },
   open: { name: "file", id: "1588044675854368869" },
-  back: { name: "left", id: "1588044668623397074" },
-  next: { name: "right", id: "1588044670473339043" },
+  back: { name: "return1", id: "1588044710897917971" },
+  next: { name: "next", id: "1588049407310303454" },
 };
 const PAGE = 10;
 
