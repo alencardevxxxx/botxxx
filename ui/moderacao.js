@@ -32,7 +32,7 @@ const OPCOES = [
 function buildModeracaoPanel(page = 0, states = {}) {
   return buildCategoryPanel({
     group: "moderacao",
-    title: "### <:Shield:1576685952070451551> Moderação",
+    title: "### <:security:1588044701242490960> Moderação",
     description: "Configurações de moderação e atendimento do servidor.",
     options: OPCOES,
     page,

@@ -23,7 +23,7 @@ const {
   describeCategory,
 } = require("../utils/catClone/clone");
 
-const CHECK = "<:check:1584707398743105660>";
+const CHECK = "<:check:1588044687074132099>";
 
 const CH_PAGE_SIZE = 25;
 const MAX_ACCESS_ROLES = 10;

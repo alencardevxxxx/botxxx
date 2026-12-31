@@ -39,11 +39,11 @@ const MAIN_OVERFLOW_MENU = {
   ],
 };
 
-const MENU_EMOJI = "<:app:1584704062517940375>";
-const SETTINGS_EMOJI = { name: "settings", id: "1584707394238156831" };
-const INFO_EMOJI = { name: "info", id: "1584788636761722993" };
-const SEARCH_EMOJI = { name: "search", id: "1584703724503306360" };
-const RELOAD_EMOJI = { name: "reload", id: "1584704506061656104" };
+const MENU_EMOJI = "<:app:1588044660528652328>";
+const SETTINGS_EMOJI = { name: "config", id: "1588044679226597507" };
+const INFO_EMOJI = { name: "info", id: "1588044695282393108" };
+const SEARCH_EMOJI = { name: "search", id: "1588044656745386096" };
+const RELOAD_EMOJI = { name: "reload", id: "1588044664785604739" };
 
 const text = (content) => new TextDisplayBuilder().setContent(String(content).slice(0, 3500));
 const code = (value) => "`" + String(value ?? "—").replaceAll("`", "'") + "`";

@@ -36,11 +36,11 @@ const inRow = (...components) => new ActionRowBuilder().addComponents(...compone
 const EMOJI = {
   on: { name: "on", id: "1584704369755033760" },
   off: { name: "off", id: "1584704367964192848" },
-  more: { name: "more", id: "1584706072973938729" },
-  right: { name: "next", id: "1585394387024617646" },
-  back: { name: "return", id: "1585448038199988317" },
-  search: { name: "search", id: "1584703724503306360" },
-  reload: { name: "reload", id: "1584704506061656104" },
+  more: { name: "more", id: "1588044677540745366" },
+  right: { name: "right", id: "1588044670473339043" },
+  back: { name: "return", id: "1588044710897917971" },
+  search: { name: "search", id: "1588044656745386096" },
+  reload: { name: "reload", id: "1588044664785604739" },
 };
 
 const iconButton = (customId, emoji, { style = ButtonStyle.Secondary, disabled = false } = {}) =>

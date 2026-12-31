@@ -64,9 +64,9 @@ const clip = (value, max) => String(value ?? "").slice(0, max);
 
 const ON = { name: "on", id: "1584704369755033760" };
 const OFF = { name: "off", id: "1584704367964192848" };
-const GEAR = { name: "settings", id: "1584707394238156831" };
-const RELOAD = { name: "reload", id: "1584704506061656104" };
-const TRASH = { name: "trash", id: "1584707396855664860" };
+const GEAR = { name: "config", id: "1588044679226597507" };
+const RELOAD = { name: "reload", id: "1588044664785604739" };
+const TRASH = { name: "trash", id: "1588044689444053012" };
 const mk = (e) => `<:${e.name}:${e.id}>`;
 const dot = (on) => mk(on ? ON : OFF);
 

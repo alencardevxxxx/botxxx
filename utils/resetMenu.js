@@ -4,7 +4,7 @@
 // O clique no item chega como botão (events/overflowMenuCompat.js).
 
 // Todas saem com o emoji da borracha e uma descrição.
-const ERASER = { name: "eraser", id: "1585404066010505226" };
+const ERASER = { name: "eraser", id: "1588044712919437362" };
 const DANGER = 2; // estilo do item de menu: 2 = vermelho
 
 // [padrão do custom_id, nome da opção, descrição]. As confirmações (_yes, _ok) ficam de fora de propósito.

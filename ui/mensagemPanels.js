@@ -21,16 +21,16 @@ const num = (n) => Number(n).toLocaleString("pt-BR");
 
 // Emojis do próprio bot usados nos atalhos e nos botões de ícone do editor
 const E = {
-  more: { name: "more", id: "1584706072973938729" },
+  more: { name: "more", id: "1588044677540745366" },
   pencil3: { name: "pencil", id: "1584703251796861101" },
-  palette: { name: "pallet", id: "1584707401330860152" },
-  gallery: { name: "image", id: "1584702751332630629" },
-  brush: { name: "paint", id: "1584702838167048272" },
-  touch: { name: "interaction", id: "1584703034968252578" },
-  search: { name: "search", id: "1584703724503306360" },
-  up: { name: "up", id: "1584705202215461015" },
-  down: { name: "down", id: "1584705204446568620" },
-  trash: { name: "trash", id: "1584707396855664860" },
+  palette: { name: "pallete", id: "1588044684633313382" },
+  gallery: { name: "image", id: "1588044651544191126" },
+  brush: { name: "brush", id: "1588044649753215016" },
+  touch: { name: "interaction", id: "1588044648012714196" },
+  search: { name: "search", id: "1588044656745386096" },
+  up: { name: "up", id: "1588044662520807545" },
+  down: { name: "down", id: "1588044672180158524" },
+  trash: { name: "trash", id: "1588044689444053012" },
 };
 const iconBtn = (id, emoji, style = ButtonStyle.Secondary) => new ButtonBuilder().setCustomId(id).setEmoji(emoji).setStyle(style);
 
@@ -250,8 +250,8 @@ function blockParts(b) {
 // container da tela, entre separadores: voltar e avançar lado a lado e, logo abaixo, a prévia
 // com um resumo da parte que está aberta.
 const PART_ORDER = ["text", "media", "look", "btns"];
-const LEFT_EMOJI = { name: "return1", id: "1585448038199988317" };
-const RIGHT_EMOJI = { name: "next", id: "1585394387024617646" };
+const LEFT_EMOJI = { name: "left", id: "1588044668623397074" };
+const RIGHT_EMOJI = { name: "right", id: "1588044670473339043" };
 
 function addPartFooter(container, draft, current) {
   const at = PART_ORDER.indexOf(current);

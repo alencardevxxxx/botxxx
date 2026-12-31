@@ -7,11 +7,11 @@ const { textLabel, uploadLabel, modal } = require("./modalHelpers");
 const { stickerLimit, stickerUrl, formatLabel, NAME_MAX, DESC_MAX } = require("../utils/figurinhas/stickers");
 
 const E = {
-  import: { name: "send", id: "1584703531645149194" },
-  add: { name: "more", id: "1584706072973938729" },
-  open: { name: "file", id: "1584707061382385674" },
-  back: { name: "return1", id: "1585448038199988317" },
-  next: { name: "next", id: "1585394387024617646" },
+  import: { name: "send", id: "1588044653268049970" },
+  add: { name: "more", id: "1588044677540745366" },
+  open: { name: "file", id: "1588044675854368869" },
+  back: { name: "left", id: "1588044668623397074" },
+  next: { name: "right", id: "1588044670473339043" },
 };
 const PAGE = 10;
 
@@ -41,7 +41,7 @@ function home(guild, total) {
 }
 
 const lines = (s) => [
-  ...s.added.slice(-5).map((a) => `- **${a.name}** · ${a.adjusted ? "comprimida" : "original"}`),
+  ...s.added.slice(-5).map((a) => `- **${a.name}** · ${a.adjusted ? "redimensionada" : "original"}`),
   ...s.failed.slice(-3).map((f) => `- Falhou · ${f}`),
 ].join("\n");
 

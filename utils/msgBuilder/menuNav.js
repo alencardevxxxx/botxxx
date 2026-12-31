@@ -4,9 +4,9 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js");
 // Linha fora do container: [Home] [Anterior] [Próximo], igual às categorias de Sistemas. Voltar/Avançar andam pelas telas já visitadas;
 // o Voltar da primeira tela leva para o painel "Outros" e o Home leva para o painel principal.
 const EMOJI = {
-  home: { name: "home", id: "1584702565201739899" },
-  prev: { name: "return1", id: "1585448038199988317" },
-  next: { name: "next", id: "1585394387024617646" },
+  home: { name: "home", id: "1588044646355828756" },
+  prev: { name: "left", id: "1588044668623397074" },
+  next: { name: "right", id: "1588044670473339043" },
 };
 const MAX_HISTORY = 40;
 const MAX_MESSAGES = 300;

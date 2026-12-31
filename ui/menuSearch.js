@@ -10,7 +10,7 @@ const { textLabel, modal } = require("./modalHelpers");
 const { buildBackButton } = require("./backButton");
 const { buildSearchButton } = require("./mainMenu");
 
-const TERM_EMOJI = "<:T_:1584809819087573055>";
+const TERM_EMOJI = "<:T_:1588044706888024205>";
 const LIST_EMOJI = "<:liste:1584409778321629324>";
 
 const text = (content) => new TextDisplayBuilder().setContent(String(content).slice(0, 3500));

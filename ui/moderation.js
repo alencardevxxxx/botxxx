@@ -41,12 +41,12 @@ function buildConfirmPanel({
   const display = (content) => new TextDisplayBuilder().setContent(content);
 
   // Título e pergunta
-  container.addTextDisplayComponents(display(`## <:hammer:1584707389331087522> ${title}`), display(`-# ${question}`));
+  container.addTextDisplayComponents(display(`## <:hammer:1588044682724778084> ${title}`), display(`-# ${question}`));
   container.addSeparatorComponents(new SeparatorBuilder());
 
   // Usuário (menção que não pinga, por causa do allowedMentions) + ID, com a foto no canto
   if (userId) {
-    addTexts(container, [`<:member:1584707391277244617> **Usuário**\n<@${userId}>\n-# **ID:** ${userId}`], avatarUrl);
+    addTexts(container, [`<:member:1588044680921227325> **Usuário**\n<@${userId}>\n-# **ID:** ${userId}`], avatarUrl);
   }
 
   // Motivo em citação
@@ -55,7 +55,7 @@ function buildConfirmPanel({
     .split("\n")
     .map((line) => `> ${line}`)
     .join("\n");
-  container.addTextDisplayComponents(display(`<:hashtag:1584707387447578665> **Motivo**\n${quoted}`));
+  container.addTextDisplayComponents(display(`<:hashtag:1588044673866272838> **Motivo**\n${quoted}`));
 
   // Executor + horário atual no formato nativo do Discord
   if (executorId) {
@@ -101,19 +101,19 @@ function buildDonePanel({ action, userId, executorId, reason, avatarUrl = null, 
   const display = (content) => new TextDisplayBuilder().setContent(content);
 
   container.addTextDisplayComponents(
-    display(`## <:hammer:1584707389331087522> ${DONE_TITLES[action] ?? "Ação concluída"}`),
+    display(`## <:hammer:1588044682724778084> ${DONE_TITLES[action] ?? "Ação concluída"}`),
     display(extra ? `Ação realizada com sucesso\n-# ${extra}` : "Ação realizada com sucesso")
   );
   container.addSeparatorComponents(new SeparatorBuilder());
 
-  addTexts(container, [`<:member:1584707391277244617> **Usuário**\n<@${userId}>\n-# **ID:** ${userId}`], avatarUrl);
+  addTexts(container, [`<:member:1588044680921227325> **Usuário**\n<@${userId}>\n-# **ID:** ${userId}`], avatarUrl);
 
   const motivo = String(reason ?? "").trim() || "Não inserido";
   const quoted = motivo
     .split("\n")
     .map((line) => `> ${line}`)
     .join("\n");
-  container.addTextDisplayComponents(display(`<:hashtag:1584707387447578665> **Motivo**\n${quoted}`));
+  container.addTextDisplayComponents(display(`<:hashtag:1588044673866272838> **Motivo**\n${quoted}`));
 
   const now = Math.floor(Date.now() / 1000);
   container.addTextDisplayComponents(display(`**Executor**\n<@${executorId}> · <t:${now}:f>`));

@@ -9,24 +9,24 @@ const { ui } = require("./antiraid");
 const { text, divider, box, row, btn } = ui;
 
 const EMOJI = {
-  brush: { name: "paint", id: "1584702838167048272" },
-  palette: { name: "pallet", id: "1584707401330860152" },
+  brush: { name: "brush", id: "1588044649753215016" },
+  palette: { name: "pallete", id: "1588044684633313382" },
   pencil: { name: "pencil", id: "1584703251796861101" },
   pencil3: { name: "pencil", id: "1584703251796861101" },
-  gallery: { name: "image", id: "1584702751332630629" },
-  touch: { name: "interaction", id: "1584703034968252578" },
-  gear: { name: "settings", id: "1584707394238156831" },
-  send: { name: "send", id: "1584703531645149194" },
-  more: { name: "more", id: "1584706072973938729" },
-  trash: { name: "trash", id: "1584707396855664860" },
-  reload: { name: "reload", id: "1584704506061656104" },
+  gallery: { name: "image", id: "1588044651544191126" },
+  touch: { name: "interaction", id: "1588044648012714196" },
+  gear: { name: "config", id: "1588044679226597507" },
+  send: { name: "send", id: "1588044653268049970" },
+  more: { name: "more", id: "1588044677540745366" },
+  trash: { name: "trash", id: "1588044689444053012" },
+  reload: { name: "reload", id: "1588044664785604739" },
   on: { name: "on", id: "1584704369755033760" },
   off: { name: "off", id: "1584704367964192848" },
-  left: { name: "return1", id: "1585448038199988317" },
-  right: { name: "next", id: "1585394387024617646" },
-  search: { name: "search", id: "1584703724503306360" },
-  up: { name: "up", id: "1584705202215461015" },
-  down: { name: "down", id: "1584705204446568620" },
+  left: { name: "left", id: "1588044668623397074" },
+  right: { name: "right", id: "1588044670473339043" },
+  search: { name: "search", id: "1588044656745386096" },
+  up: { name: "up", id: "1588044662520807545" },
+  down: { name: "down", id: "1588044672180158524" },
 };
 
 // Ícone de cada área do Resumo, pelo nome dela (Conteúdo = pincel, Aparência = paleta, Mídia = galeria...).

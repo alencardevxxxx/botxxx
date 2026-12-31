@@ -15,11 +15,11 @@ const {
 const PAGE_SIZE = 6;
 
 const EMOJI = {
-  home: { name: "home", id: "1584702565201739899" },
-  categories: { name: "return1", id: "1585448038199988317" },
-  prev: { name: "return1", id: "1585448038199988317" },
-  next: { name: "next", id: "1585394387024617646" },
-  open: { name: "info", id: "1584788636761722993" },
+  home: { name: "home", id: "1588044646355828756" },
+  categories: { name: "left", id: "1588044668623397074" },
+  prev: { name: "left", id: "1588044668623397074" },
+  next: { name: "right", id: "1588044670473339043" },
+  open: { name: "info", id: "1588044695282393108" },
 };
 
 // Emojis de estado ao lado do nome de cada sistema (ON = ligado, OFF = desligado)

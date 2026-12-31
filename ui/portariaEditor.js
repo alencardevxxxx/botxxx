@@ -138,7 +138,7 @@ function buildEditorPanel(guild, config, kind, part) {
     });
     if (GREETING_KINDS.includes(kind)) {
       look.addSectionComponents(
-        section(`**Apagar sozinha**  ·  ${formatDelay(config[f.delay]).toLowerCase()}\n-# Apaga a mensagem depois de um tempo.`, iconBtn(`port_delay:${kind}:look`, { name: "clock", id: "1584703809001889904" }))
+        section(`**Apagar sozinha**  ·  ${formatDelay(config[f.delay]).toLowerCase()}\n-# Apaga a mensagem depois de um tempo.`, iconBtn(`port_delay:${kind}:look`, { name: "clock", id: "1588044654916407407" }))
       );
     }
     body.push(look);

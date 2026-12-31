@@ -303,10 +303,10 @@ function buildSpotifyShape(cfg) {
 // ---------- Posição ----------
 
 // Emojis dos botões de posição (cima, baixo, direita e esquerda)
-const UP_EMOJI = { id: "1584705202215461015", name: "up" };
-const DOWN_EMOJI = { id: "1584705204446568620", name: "down" };
-const RIGHT_EMOJI = { id: "1585394387024617646", name: "next" };
-const LEFT_EMOJI = { id: "1585448038199988317", name: "return1" };
+const UP_EMOJI = { id: "1588044662520807545", name: "up" };
+const DOWN_EMOJI = { id: "1588044672180158524", name: "down" };
+const RIGHT_EMOJI = { id: "1588044670473339043", name: "right" };
+const LEFT_EMOJI = { id: "1588044668623397074", name: "left" };
 
 function buildSpotifyPosition(cfg) {
   const offset = cfg.infoOffset ?? 0;
