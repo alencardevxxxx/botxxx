@@ -212,6 +212,11 @@ async function openSystem(interaction, key) {
 async function handleSelect(interaction) {
   const { customId, values } = interaction;
 
+  // Confirmação do /ban: quanto do histórico apagar
+  if (customId === "mod_delete") {
+    return require("./moderationHandlers").handleModerationSelect(interaction);
+  }
+
   // /menu: selects dos grupos da 1ª tela (o valor é "grupo:sistema", como na busca)
   if (customId.startsWith("main_sys:")) {
     return openSystem(interaction, values[0]);

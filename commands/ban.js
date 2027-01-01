@@ -74,8 +74,6 @@ module.exports = {
 
     return sendConfirm(interaction, {
       action: "ban",
-      title: `Banimento · ${user.tag ?? user.username}`,
-      question: `Deseja realmente banir ${user.tag ?? user.username} do servidor?`,
       user,
       member,
       reason,
@@ -104,14 +102,7 @@ Exemplo: \`${await getPrefix(message.guild.id)}ban @pessoa motivo\``);
 
     const avatarUrl = user.displayAvatarURL({ extension: "png", size: 256 });
     const panelMsg = await message.channel.send({
-      components: buildConfirmPanel({
-        title: `Banimento · ${user.tag ?? user.username}`,
-        question: `Deseja realmente banir ${user.tag ?? user.username} do servidor?`,
-        reason,
-        userId: user.id,
-        executorId: message.author.id,
-        avatarUrl,
-      }),
+      components: buildConfirmPanel({ action: "ban", userId: user.id, username: user.tag ?? user.username, reason }),
       flags: MessageFlags.IsComponentsV2,
       allowedMentions: { parse: [] },
     });

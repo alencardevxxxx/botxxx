@@ -56,22 +56,14 @@ function validateTarget(interaction, { user, member, requireMember = false, botC
 
 // Mostra o painel de confirmação (efêmero, sem expiração) e deixa a ação pendente.
 // Os botões Confirmar/Cancelar continuam sendo tratados por handlers/moderationHandlers.js.
-async function sendConfirm(interaction, { action, title, question, user, member, reason, duration }) {
-  // Foto do usuário no canto do painel; sem aviso de expiração.
+async function sendConfirm(interaction, { action, user, member, reason, duration }) {
+  // A foto é usada no painel de resultado (depois de confirmar).
   const avatarUrl = user.displayAvatarURL({ extension: "png", size: 256 });
 
   // withResponse: a mensagem já volta na mesma chamada (sem fetchReply depois)
   const response = await interaction.reply({
     withResponse: true,
-    components: buildConfirmPanel({
-      title,
-      question,
-      reason,
-      userId: user.id,
-      executorId: interaction.user.id,
-      avatarUrl,
-      expires: false,
-    }),
+    components: buildConfirmPanel({ action, userId: user.id, username: user.tag ?? user.username, reason, duration }),
     flags: EPHEMERAL_V2,
     allowedMentions: { parse: [] },
   });

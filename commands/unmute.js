@@ -63,8 +63,6 @@ module.exports = {
 
     return sendConfirm(interaction, {
       action: "unmute",
-      title: `Unmute · ${user.tag ?? user.username}`,
-      question: `Deseja realmente desmutar ${user.tag ?? user.username}?`,
       user,
       member,
       reason,
@@ -96,14 +94,7 @@ Exemplo: \`${await getPrefix(message.guild.id)}unmute @pessoa motivo\``);
 
     const avatarUrl = user.displayAvatarURL({ extension: "png", size: 256 });
     const panelMsg = await message.channel.send({
-      components: buildConfirmPanel({
-        title: `Unmute · ${user.tag ?? user.username}`,
-        question: `Deseja realmente desmutar ${user.tag ?? user.username}?`,
-        reason,
-        userId: user.id,
-        executorId: message.author.id,
-        avatarUrl,
-      }),
+      components: buildConfirmPanel({ action: "unmute", userId: user.id, username: user.tag ?? user.username, reason }),
       flags: MessageFlags.IsComponentsV2,
       allowedMentions: { parse: [] },
     });

@@ -1,6 +1,6 @@
 const { MessageFlags } = require("discord.js");
-const { clearPendingModeration } = require("../utils/pendingModeration");
-const { buildResultPanel, buildDonePanel } = require("../ui/moderation");
+const { pendingModeration, clearPendingModeration } = require("../utils/pendingModeration");
+const { buildConfirmPanel, buildResultPanel, buildDonePanel } = require("../ui/moderation");
 const { formatDuration } = require("../utils/formatDuration");
 const { markCommandExit, clearCommandExit } = require("../utils/logs/suppress");
 
@@ -16,7 +16,49 @@ function scheduleSelfDelete(interaction, ms) {
   }, ms);
 }
 
+// Select do ban: guarda quanto do histórico apagar quando clicarem em Confirmar
+async function handleModerationSelect(interaction) {
+  const pending = pendingModeration.get(interaction.message.id);
+
+  if (!pending) {
+    await interaction.update({
+      components: buildResultPanel("Esta ação expirou ou já foi processada."),
+      flags: MessageFlags.IsComponentsV2,
+    });
+    scheduleSelfDelete(interaction, 5000);
+    return;
+  }
+
+  // Só quem usou o comando escolhe
+  if (interaction.user.id !== pending.authorId) {
+    await interaction.reply({ content: "Só quem usou o comando pode escolher isso.", flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  pending.deleteSeconds = Number(interaction.values[0]);
+
+  await interaction.update({
+    components: buildConfirmPanel({
+      action: pending.action,
+      userId: pending.targetId,
+      username: pending.targetTag,
+      reason: pending.reason,
+      deleteSeconds: pending.deleteSeconds,
+    }),
+    flags: MessageFlags.IsComponentsV2,
+    allowedMentions: { parse: [] },
+  });
+}
+
 async function handleModerationButton(interaction) {
+  // Só quem usou o comando pode confirmar ou cancelar. A checagem vem antes de tirar
+  // a ação da fila, para o clique de outra pessoa não descartar nada.
+  const waiting = pendingModeration.get(interaction.message.id);
+  if (waiting && interaction.user.id !== waiting.authorId) {
+    await interaction.reply({ content: "Só quem usou o comando pode confirmar ou cancelar.", flags: MessageFlags.Ephemeral });
+    return;
+  }
+
   const pending = clearPendingModeration(interaction.message.id);
 
   if (!pending) {
@@ -37,7 +79,7 @@ async function handleModerationButton(interaction) {
     return;
   }
 
-  const { action, targetId, reason, guild, member, duration, avatarUrl, authorId } = pending;
+  const { action, targetId, reason, guild, member, duration, avatarUrl, authorId, deleteSeconds = 0 } = pending;
 
   // Kick e ban pelo comando: só o log de Expulsão/Banimento é enviado (ver utils/logs/suppress.js)
   if (action === "ban" || action === "kick") markCommandExit(guild.id, targetId, action);
@@ -45,7 +87,7 @@ async function handleModerationButton(interaction) {
   try {
     switch (action) {
       case "ban":
-        await guild.members.ban(targetId, { reason: reason ?? undefined });
+        await guild.members.ban(targetId, { reason: reason ?? undefined, deleteMessageSeconds: deleteSeconds });
         break;
       case "unban":
         await guild.members.unban(targetId, reason ?? undefined);
@@ -89,4 +131,4 @@ async function handleModerationButton(interaction) {
   scheduleSelfDelete(interaction, 5000);
 }
 
-module.exports = { handleModerationButton };
+module.exports = { handleModerationButton, handleModerationSelect };
